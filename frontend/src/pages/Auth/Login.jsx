@@ -1,11 +1,117 @@
-import React from 'react'
+import React, { useState, useContext } from "react";
+import Lottie from "lottie-react";
+import robotAnimation from "../../animations/robot.json";
+import "./auth.css";
+import { AuthContext } from "../../context/AuthContext.jsx";
+import { useNavigate, Link } from "react-router-dom";
+
+import Visibility from "@mui/icons-material/Visibility";
+import VisibilityOff from "@mui/icons-material/VisibilityOff";
+
+const LottieComponent = Lottie.default || Lottie;
 
 const Login = () => {
-  return (
-    <div>
-      this is login page
-    </div>  
-  )
-}
+  const { login } = useContext(AuthContext);
+  const navigate = useNavigate();
 
-export default Login
+  const [formData, setFormData] = useState({
+    email: "",
+    password: "",
+  });
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
+
+  const handleChange = (e) => {
+    setFormData({ ...formData, [e.target.name]: e.target.value });
+  };
+
+  const handleClick = async () => {
+    setError("");
+    if (!formData.email || !formData.password) {
+      setError("Please fill in all fields");
+      return;
+    }
+
+    try {
+      setLoading(true);
+      const res = await login(formData.email, formData.password);
+      if (res.success) {
+        if (res.role === "admin") {
+          navigate("/admin");
+        } else {
+          navigate("/");
+        }
+      } else {
+        setError(res.message || "Invalid email or password");
+      }
+    } catch (err) {
+      setError("Something went wrong. Please try again.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <>
+      <div className="container">
+        <div className="left">
+          <LottieComponent animationData={robotAnimation} loop={true} />
+        </div>
+        <div className="right">
+          <h1>Sign in</h1>
+          
+          {error && <div className="error-message-box">{error}</div>}
+
+          <div className="input-container">
+            <input
+              onChange={handleChange}
+              value={formData.email}
+              type="email"
+              placeholder="Enter Your Email"
+              name="email"
+              disabled={loading}
+              className="auth-input"
+            />
+          </div>
+          <div className="input-container">
+            <input
+              onChange={handleChange}
+              value={formData.password}
+              type={showPassword ? "text" : "password"}
+              placeholder="Enter Your Password"
+              name="password"
+              disabled={loading}
+              className="auth-input password-input"
+            />
+            <span
+              onClick={() => setShowPassword(!showPassword)}
+              style={{
+                position: "absolute",
+                right: "12px",
+                top: "50%",
+                transform: "translateY(-50%)",
+                cursor: "pointer",
+                display: "flex",
+                alignItems: "center",
+                color: "#64748b",
+                userSelect: "none"
+              }}
+            >
+              {showPassword ? <VisibilityOff style={{ fontSize: "1.2rem" }} /> : <Visibility style={{ fontSize: "1.2rem" }} />}
+            </span>
+          </div>
+
+          <button onClick={handleClick} disabled={loading}>
+            {loading ? "Signing in..." : "Sign in"}
+          </button>
+          <div className="auth-toggle-link">
+            Don't have an account? <Link to="/register">Sign up</Link>
+          </div>
+        </div>
+      </div>
+    </>
+  );
+};
+
+export default Login;

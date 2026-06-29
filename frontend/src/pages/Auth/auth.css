@@ -1,0 +1,131 @@
+
+.container {
+    display: flex;
+    height: 100dvh;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Outfit', sans-serif;
+    background-color: #f8fafc;
+}
+
+.left, .right {
+    height: 24rem;
+    width: 22rem;
+    background-color: #ffffff;
+    border-radius: 1rem;
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+}
+
+.left {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    box-sizing: border-box;
+    background-color: #f1f5f9;
+    border-top-left-radius: 1rem;
+    border-bottom-left-radius: 1rem;
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+}
+
+.right {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    padding: 2rem 1.5rem;
+    box-sizing: border-box;
+    border-top-right-radius: 1rem;
+    border-bottom-right-radius: 1rem;
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+}
+
+.right h1 {
+    font-size: 1.8rem;
+    color: #1e293b;
+    margin-bottom: 0.5rem;
+    font-weight: 700;
+}
+
+.input-container {
+    position: relative;
+    width: 80%;
+    display: flex;
+    flex-direction: column;
+}
+
+.auth-input {
+    width: 100%;
+    border: 1px solid #cbd5e1;
+    padding: 0.6rem 1rem;
+    border-radius: 2rem;
+    box-sizing: border-box;
+    font-size: 0.9rem;
+    outline: none;
+    background-color: #ffffff;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    color: #334155;
+}
+
+.auth-input:focus {
+    border-color: #6366f1;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+.password-input {
+    padding-right: 2.5rem !important;
+}
+
+.right button {
+    padding: 0.6rem 2rem;
+    background: linear-gradient(to right, rgb(148, 148, 255), rgb(87, 189, 252));
+    color: #0f172a;
+    font-weight: 600;
+    font-size: 0.95rem;
+    border-radius: 2rem;
+    border: none;
+    cursor: pointer;
+    width: 80%;
+    transition: opacity 0.2s;
+    margin-top: 0.5rem;
+}
+
+.right button:hover {
+    opacity: 0.95;
+}
+
+.right button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.error-message-box {
+    background-color: #fef3f2;
+    border: 1px solid #fecdca;
+    color: #b54708;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    width: 80%;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.auth-toggle-link {
+    font-size: 0.85rem;
+    color: #64748b;
+    margin-top: 8px;
+}
+
+.auth-toggle-link a {
+    color: #4f46e5;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.auth-toggle-link a:hover {
+    text-decoration: underline;
+}

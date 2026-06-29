@@ -1,44 +1,37 @@
+import React, { useContext } from "react";
+import { AppProvider } from "@toolpad/core/AppProvider";
+import { DashboardLayout } from "@toolpad/core/DashboardLayout";
 
-
-
-import { AppProvider } from '@toolpad/core/AppProvider';
-import { DashboardLayout } from '@toolpad/core/DashboardLayout';
-
-import { GetNavigation } from './GetNavigation';
-import { Outlet, useLocation, useNavigate } from 'react-router-dom';
-
-
-
+import { GetNavigation } from "./GetNavigation";
+import { Outlet, useLocation, useNavigate } from "react-router-dom";
+import { AuthContext } from "../context/AuthContext.jsx";
 
 function Layout() {
+  const { user } = useContext(AuthContext);
+  const NAVIGATION = GetNavigation(user?.role);
+  const location = useLocation();
+  const navigate = useNavigate();
 
-    const NAVIGATION = GetNavigation()
+  const router = {
+    pathname: location.pathname,
+    navigate: (path) => navigate(path),
+  };
 
-    const location = useLocation()
+  const dashboardTitle = user && user.role === "admin" 
+    ? "Smart Campus (Admin Access)" 
+    : "Smart Campus (Student Access)";
 
-    const navigate = useNavigate()
-
-    const router = {
-        pathName: location.pathname,
-        navigate: (path) => navigate(path)
-    }
-    return (
-        // Remove this provider when copying and pasting into your project.
-        <AppProvider
-            navigation={NAVIGATION}
-            router={router}
-
-            branding={{ title: "Smart Campus", logo: <></> }}
-        >
-            <DashboardLayout>
-              <Outlet/>
-            </DashboardLayout>
-        </AppProvider>
-
-
-    );
+  return (
+    <AppProvider
+      navigation={NAVIGATION}
+      router={router}
+      branding={{ title: dashboardTitle, logo: <></> }}
+    >
+      <DashboardLayout>
+        <Outlet />
+      </DashboardLayout>
+    </AppProvider>
+  );
 }
-
-
 
 export default Layout;
